@@ -89,8 +89,8 @@ def get_log_id(t, e):
 
 def output_to_file(row):
     "Using the LOG_ID from environment, log the response to a file"
-    title = "label, model, input, cached, output, reasoning, audio_s, seconds, cost_usd\n"
-    entry = f"{row["label"]}, {row["model"]}, {row["input"]}, {row["cached"]}, {row["output"]}, {row["reasoning"]}, {row["audio_s"]}, {row["seconds"]}, {row["cost_usd"]}\n"
+    title = "label,model,input,cached,output,reasoning,audio_s,seconds,cost_usd\n"
+    entry = f'\"{row["label"]}\", \"{row["model"]}\", {row["input"]}, {row["cached"]}, {row["output"]}, {row["reasoning"]}, {row["audio_s"]}, {row["seconds"]}, {row["cost_usd"]}\n'
     log_id = get_log_id(title, entry)
     path_name = f"logs/{log_id}.csv"
     if not Path(path_name).is_file():
