@@ -2,6 +2,7 @@
 from flask import Flask, jsonify, request, send_from_directory
 
 import calender_tools as cal
+import guardrails
 from llm_parser import run_assistant, _slim
 from speech import transcribe, voice_call
 
@@ -18,8 +19,12 @@ def chat():
     text = (data.get("message") or "").strip()
     if not text:
         return jsonify(error="Empty message"), 400
+    #Gabe's edit
+    prev_id = data.get("previous_response_id")
     try:
-        response = run_assistant(text, previous_response_id=data.get("previous_response_id"))
+        #response = run_assistant(text, previous_response_id=data.get("previous_response_id"))
+        #Gabe's edit
+        response = guardrails.run_guarded_assistant(text, previous_response_id=prev_id)
     except Exception as e:
         return jsonify(error=f"{type(e).__name__}: {e}"), 500
     return jsonify(reply=response.output_text, response_id=response.id)

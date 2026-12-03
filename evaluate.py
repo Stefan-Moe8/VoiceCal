@@ -4,6 +4,9 @@ import os
 import time
 from datetime import date, datetime, timedelta
 from pathlib import Path
+from dotenv import load_dotenv
+
+load_dotenv()
 
 # Ensure usage.py logging won't fail on a fresh clone
 Path("logs").mkdir(exist_ok=True)

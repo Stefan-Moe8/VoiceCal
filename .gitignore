@@ -3,8 +3,16 @@
 .env.*
 !.env.example
 o365_token.txt
+*service_account*.json
+
 # IAM & Admin service account key
 *.json
 !test_cases.json
 credentials.json
+
+#Speech recognition samples
+stt_sample/
+*.mp3
+*.wav
+*.webm
 
